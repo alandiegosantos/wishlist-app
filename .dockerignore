@@ -1,0 +1,12 @@
+**
+!package*.json
+!pubspec.yaml
+!pubspec.lock
+!lib/
+!lib/**
+!web/
+!web/**
+!sw.js
+!api.ts
+!shop.ts
+!server.ts

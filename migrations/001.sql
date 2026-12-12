@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS owners(id text PRIMARY KEY NOT NULL,epoch integer NOT NULL DEFAULT 0,recovery text UNIQUE);
+CREATE TABLE IF NOT EXISTS sessions(hash text PRIMARY KEY NOT NULL,owner text NOT NULL REFERENCES owners ON DELETE CASCADE,epoch integer NOT NULL,expires bigint NOT NULL);
+CREATE INDEX IF NOT EXISTS session_owner ON sessions(owner);
+CREATE TABLE IF NOT EXISTS lists(id text PRIMARY KEY NOT NULL,owner text NOT NULL REFERENCES owners ON DELETE CASCADE,title text NOT NULL,share text UNIQUE,created bigint NOT NULL,used bigint NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS owner_lists ON lists(owner,created);
+CREATE TABLE IF NOT EXISTS gifts(id text PRIMARY KEY NOT NULL,list text NOT NULL REFERENCES lists ON DELETE CASCADE,name text NOT NULL,note text NOT NULL,url text NOT NULL,pos integer NOT NULL,archived integer NOT NULL DEFAULT 0,bought integer NOT NULL DEFAULT 0,holder text,expires bigint,allow integer NOT NULL);
+CREATE INDEX IF NOT EXISTS list_gifts ON gifts(list,pos);
+CREATE TABLE IF NOT EXISTS transfers(owner text PRIMARY KEY NOT NULL REFERENCES owners ON DELETE CASCADE,hash text UNIQUE NOT NULL,expires bigint NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_limits(key text PRIMARY KEY NOT NULL,hits integer NOT NULL,expires bigint NOT NULL);
+INSERT INTO rate_limits VALUES('revision',0,0) ON CONFLICT DO NOTHING;

@@ -1,0 +1,21 @@
+{
+  "name": "year_round_wishlist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node run.cjs dev",
+    "test": "node run.cjs test",
+    "build": "flutter build web --no-web-resources-cdn && cp sw.js build/web/",
+    "migrate:local": "node migrate.cjs",
+    "dev:d1": "wrangler dev --ip localhost --port 8787",
+    "lint": "node run.cjs lint",
+    "typecheck": "tsc --noEmit --target esnext --module nodenext --allowImportingTsExtensions *.ts",
+    "smoke:web": "node test/smoke.js",
+    "test:browser": "playwright test",
+    "tools": "npm install --no-save --package-lock=false typescript@5.9.3 @types/node@24 @types/pg@8 pg@8.16.3 wrangler@4 @playwright/test@1.56.1 jsqr@1.4.0 supabase@2",
+    "migrate:d1": "wrangler d1 migrations apply DB --local"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

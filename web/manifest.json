@@ -1,0 +1,1 @@
+{"name":"Year-Round Wishlist","short_name":"Wishlist","start_url":"/","display":"standalone","background_color":"#F6F4EC","theme_color":"#164A3C","icons":[{"src":"/192.png","sizes":"192x192","type":"image/png"},{"src":"/512.png","sizes":"512x512","type":"image/png"}],"share_target":{"action":"/import","method":"GET","params":{"url":"url","text":"text"}}}

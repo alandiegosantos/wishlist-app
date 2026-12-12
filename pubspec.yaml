@@ -1,0 +1,17 @@
+name: year_round_wishlist
+version: 1.0.0+1
+publish_to: none
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  qr: 3.0.2
+  file_picker: 10.3.3
+  flutter_secure_storage: 9.2.4
+  url_launcher: 6.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

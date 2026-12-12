@@ -1,0 +1,4 @@
+# Copy the main config through [vars], omit [[d1_databases]], and append this block.
+[[hyperdrive]]
+binding="HYPERDRIVE"
+id="replace-with-uncached-hyperdrive-id"
